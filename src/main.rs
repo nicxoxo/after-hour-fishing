@@ -1,22 +1,46 @@
-use bevy::prelude::*;
+mod beach;
+mod fisherman;
+mod loading;
+mod palette;
+mod scene;
+
+#[cfg(not(target_arch = "wasm32"))]
+mod screenshot;
+
+use bevy::{asset::AssetMetaCheck, prelude::*};
 
 fn main() {
-    App::new()
-        .add_plugins(DefaultPlugins.set(WindowPlugin {
-            primary_window: Some(Window {
-                title: "Portfolio".into(),
-                // On the web, render into the <canvas id="game"> in index.html
-                // and let it follow the size of its parent element.
-                canvas: Some("#game".into()),
-                fit_canvas_to_parent: true,
+    let mut app = App::new();
+
+    app.add_plugins(
+        DefaultPlugins
+            .set(WindowPlugin {
+                primary_window: Some(Window {
+                    title: "Portfolio".into(),
+                    // On the web, render into the <canvas id="game"> in index.html
+                    // and let it follow the size of its parent element.
+                    canvas: Some("#game".into()),
+                    fit_canvas_to_parent: true,
+                    ..default()
+                }),
+                ..default()
+            })
+            .set(AssetPlugin {
+                // There are no .meta files. On the web, looking for them costs a request
+                // per asset, and the dev server answers missing files with index.html.
+                meta_check: AssetMetaCheck::Never,
                 ..default()
             }),
-            ..default()
-        }))
-        .add_systems(Startup, setup)
-        .run();
-}
+    )
+    .add_plugins((
+        loading::LoadingPlugin,
+        scene::ScenePlugin,
+        beach::BeachPlugin,
+        fisherman::FishermanPlugin,
+    ));
 
-fn setup(mut commands: Commands) {
-    commands.spawn(Camera3d::default());
+    #[cfg(not(target_arch = "wasm32"))]
+    app.add_plugins(screenshot::ScreenshotPlugin);
+
+    app.run();
 }

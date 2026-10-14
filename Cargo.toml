@@ -19,6 +19,11 @@ bevy = { version = "0.20.0", default-features = false, features = [
     "ui_bevy_render",
 ] }
 
+# Lets the game report loading progress to the preloader in index.html.
+# Same version and features as Bevy already uses, so it adds nothing to the build.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2.129"
+
 # Compile dependencies with optimizations in dev; Bevy is too slow otherwise.
 [profile.dev]
 opt-level = 1

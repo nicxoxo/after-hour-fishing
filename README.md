@@ -4,7 +4,7 @@ An interactive 3D web portfolio written in Rust.
 
 Instead of a traditional page, the portfolio is presented as a small 3D scene: a beach with a lone fisherman and a sun in the background. The fisherman fishes up objects, and each object corresponds to a section of the portfolio.
 
-> **Status:** project setup done. The app opens an empty Bevy window natively and in the browser; no scene yet.
+> **Status:** early development. The beach, sea, sky, sun and the fisherman (idle animation) render from a fixed camera, natively and in the browser. No interaction yet.
 
 ## Scene concept
 
@@ -44,7 +44,7 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 | Web build | [`trunk`](https://trunkrs.dev/), Rust-only, with a small `index.html` shell |
 | Platforms | Desktop first; mobile not blocked but not a goal yet |
 | 3D models | Blender, exported as glTF binary (`.glb`) |
-| Preload animation | Figma SVGs, inline SVG + CSS in `index.html` |
+| Preload animation | Figma SVGs, drawn into a canvas from a Web Worker (`preloader.js`) |
 | Hosting | GitHub Pages (to be validated) |
 
 ## Project structure
@@ -54,9 +54,17 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 ├── Cargo.toml               # Bevy with trimmed features, build profiles
 ├── rust-toolchain.toml      # stable + wasm32-unknown-unknown
 ├── Trunk.toml               # web build config
-├── index.html               # web page shell; Bevy renders into <canvas id="game">
+├── index.html               # web page shell: <canvas id="game"> for Bevy, plus the hourglass preloader
+├── preloader.js             # draws the preloader in a Web Worker, so it keeps moving while the game starts
+├── initializer.mjs          # trunk initializer: reports the wasm download to the preloader
 ├── src/
-│   └── main.rs              # entry point
+│   ├── main.rs              # app setup
+│   ├── scene.rs             # camera, lights, sky, sun
+│   ├── beach.rs             # low-poly sand terrain and water
+│   ├── palette.rs           # scene colors
+│   ├── fisherman.rs         # fisherman model and animations
+│   ├── loading.rs           # reports loading progress to the preloader
+│   └── screenshot.rs        # native-only screenshot helper for development
 ├── assets/
 │   ├── fisherman.glb        # fisherman model (exported)
 │   ├── sun.glb              # sun model (exported)
@@ -65,11 +73,35 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 │       ├── fisherman/       #   fisherman source files (.fbx model + .png texture)
 │       ├── boat.svg         #   preload animation pieces, exported from Figma
 │       ├── hourglass.svg
-│       └── sun.svg
+│       ├── sun.svg
+│       └── figma/           #   pulled from the Figma file: SVG exports, motion data, reference render
 └── docs/
     ├── QUESTIONS.md         # open questions and pending decisions
     └── TASKS.md             # phased task list
 ```
+
+## Writing the content
+
+Each section has one Markdown file per language:
+
+```
+assets/content/
+├── en/
+│   ├── about.md      # Who am I?
+│   ├── cv.md         # Curriculum Vitae
+│   ├── projects.md   # Projects
+│   └── contact.md    # Contact
+├── es/               # same four files, in Spanish
+└── ca/               # same four files, in Catalan
+```
+
+- Plain text files in UTF-8 (accents, `ñ`, `ç`, `l·l` are fine).
+- The first line is the section title as shown in that language, e.g. `# Who am I?`, `# ¿Quién soy?`, `# Qui soc?`.
+- Supported: paragraphs (separated by a blank line), `##` and `###` subheadings, `**bold**`, `*italic*`, bullet lists (`- item`) and links (`[text](https://...)`, `[email](mailto:...)`).
+- Not supported for now: images, tables, raw HTML, code blocks.
+- Suggested structure: in `projects.md`, one `## Project name` per project; in `cv.md`, `##` per part (experience, education, ...) and `###` per entry; in `contact.md`, a list of links.
+
+The same files feed the in-game text panels and the plain HTML fallback page.
 
 ## Getting started
 
