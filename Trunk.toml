@@ -1,0 +1,8 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[watch]
+# Blender sources don't affect the build. Only list paths that are committed:
+# trunk fails to start if an ignore path doesn't exist.
+ignore = ["assets/blender"]

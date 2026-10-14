@@ -10,10 +10,11 @@ See [`README.md`](README.md) for the full overview.
 
 ## Current state
 
-- `src/main.rs` is still the `cargo new` placeholder. No rendering, engine, or web code exists yet.
-- `Cargo.toml` has no dependencies.
-- Assets so far: fisherman and sun models (`.glb`, plus Blender sources) and three SVGs (`boat`, `hourglass`, `sun`).
-- **Engine: Bevy** (decided by the owner). Web build: `trunk`, Rust-only with a small `index.html` shell, WebGL2 first with WebGPU opt-in, desktop first. See "Resolved" in [`docs/QUESTIONS.md`](docs/QUESTIONS.md). Bevy is not yet in `Cargo.toml`.
+- Phase 0 (setup) is done. `src/main.rs` opens an empty Bevy window with a 3D camera; on the web it renders into `<canvas id="game">` in `index.html`.
+- Assets so far: fisherman and sun models (`.glb`, plus Blender sources). The fisherman's FBX source and the three preload SVGs (`boat`, `hourglass`, `sun`) live in the git-ignored `assets/.ignore/`, so they exist only on the owner's machine. Assets are not yet copied into the web build (see Phase 1 in `docs/TASKS.md`).
+- **Engine: Bevy 0.20** (decided by the owner). Web build: `trunk`, Rust-only with a small `index.html` shell, WebGL2 first with WebGPU opt-in, desktop first. See "Resolved" in [`docs/QUESTIONS.md`](docs/QUESTIONS.md).
+- Bevy has `default-features = false`. When a feature is needed, add only that Bevy feature in `Cargo.toml`, with a short comment; don't switch defaults back on.
+- A clean Bevy build takes around 30 minutes. Avoid `cargo clean`, and avoid changes that invalidate the dependency cache (features, profiles) unless needed.
 
 ## Design decisions (from the owner)
 
@@ -52,16 +53,23 @@ cargo fmt
 cargo clippy
 ```
 
-Web build and serve commands (`trunk`) will be added once Bevy is added to the project.
+Web:
+
+```sh
+trunk serve                                          # dev server with auto-reload, http://127.0.0.1:8080
+trunk build --release --cargo-profile wasm-release   # size-optimized build into dist/
+```
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `src/` | Rust source |
+| `index.html` | Web page shell; trunk builds from it. Will host the preload animation |
+| `Trunk.toml` | trunk config |
+| `rust-toolchain.toml` | Pinned toolchain (stable + wasm target) |
 | `assets/*.glb` | Runtime 3D models (exported from Blender) |
 | `assets/blender/` | Blender source files (`.blend`; `.blend1` files are Blender auto-backups) |
-| `assets/fisherman/` | Fisherman source model (`.fbx`) and texture (`.png`) |
-| `assets/*.svg` | SVG assets exported from Figma |
+| `assets/.ignore/` | Git-ignored local files: fisherman source (`.fbx` + `.png`) and the preload SVGs from Figma. Don't reference these from code or build config. |
 | `docs/QUESTIONS.md` | Open and resolved questions |
 | `docs/TASKS.md` | Phased task list; check items off as they are done |

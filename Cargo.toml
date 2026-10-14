@@ -2,5 +2,38 @@
 name = "portfolio"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.97.1" # Bevy 0.20's minimum
 
 [dependencies]
+# Default features are off to keep the wasm small; enable only what the game uses.
+bevy = { version = "0.20.0", default-features = false, features = [
+    "default_app",
+    "multi_threaded",
+    "bevy_winit",
+    "keyboard",
+    "webgl2",
+    # 3D rendering, glTF models and their animations.
+    "3d_bevy_render",
+    # UI for the welcome screen and section text panels.
+    "ui_api",
+    "ui_bevy_render",
+] }
+
+# Compile dependencies with optimizations in dev; Bevy is too slow otherwise.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+
+# Used by trunk for web builds: favors a small wasm file over raw speed.
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+strip = "debuginfo"
+panic = "abort"

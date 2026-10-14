@@ -4,12 +4,12 @@ An interactive 3D web portfolio written in Rust.
 
 Instead of a traditional page, the portfolio is presented as a small 3D scene: a beach with a lone fisherman and a sun in the background. The fisherman fishes up objects, and each object corresponds to a section of the portfolio.
 
-> **Status:** early setup. The Rust crate is still the default `cargo new` binary; no rendering code exists yet.
+> **Status:** project setup done. The app opens an empty Bevy window natively and in the browser; no scene yet.
 
 ## Scene concept
 
 - **Setting:** a beach, low-poly style, with a fixed third-person camera behind the fisherman.
-- **Fisherman:** the single character, fishing from the shore. He has two animations: idle and catch.
+- **Fisherman:** the single character, fishing from the shore, with two animations: idle and catch.
 - **Sun:** sits in the background.
 - **Preload animation:** designed in Figma, an hourglass with falling sand that doubles as the progress bar while the game loads.
 - **Languages:** English, Spanish and Catalan.
@@ -51,30 +51,45 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 
 ```
 .
-├── Cargo.toml
+├── Cargo.toml               # Bevy with trimmed features, build profiles
+├── rust-toolchain.toml      # stable + wasm32-unknown-unknown
+├── Trunk.toml               # web build config
+├── index.html               # web page shell; Bevy renders into <canvas id="game">
 ├── src/
-│   └── main.rs              # entry point (placeholder)
+│   └── main.rs              # entry point
 ├── assets/
 │   ├── fisherman.glb        # fisherman model (exported)
 │   ├── sun.glb              # sun model (exported)
 │   ├── blender/             # Blender source files (.blend)
-│   ├── fisherman/           # fisherman source files (.fbx model + .png texture)
-│   ├── boat.svg             # preload animation pieces, exported from Figma
-│   ├── hourglass.svg
-│   └── sun.svg              # (assets/.ignore/ is git-ignored)
+│   └── .ignore/             # git-ignored, local only:
+│       ├── fisherman/       #   fisherman source files (.fbx model + .png texture)
+│       ├── boat.svg         #   preload animation pieces, exported from Figma
+│       ├── hourglass.svg
+│       └── sun.svg
 └── docs/
-    └── QUESTIONS.md         # open questions and pending decisions
+    ├── QUESTIONS.md         # open questions and pending decisions
+    └── TASKS.md             # phased task list
 ```
 
 ## Getting started
 
-Requirements: a recent stable Rust toolchain installed via [rustup](https://rustup.rs/). Edition 2024 needs Rust 1.85 or newer.
+Requirements:
+
+- [rustup](https://rustup.rs/). `rust-toolchain.toml` selects stable and installs the `wasm32-unknown-unknown` target automatically. Bevy 0.20 needs Rust 1.97.1 or newer.
+- [trunk](https://trunkrs.dev/) for web builds: `cargo install trunk --locked`.
+
+The first build compiles all of Bevy and can take a long time (around 30 minutes). Later builds are incremental.
 
 ```sh
+# Native window (fastest for development)
 cargo run
-```
 
-Right now this just prints `Hello, world!`. Web build instructions (wasm target, `trunk`, dev server) will be added once Bevy is added to the project.
+# Browser, with auto-reload at http://127.0.0.1:8080
+trunk serve
+
+# Release build for the web, optimized for size, output in dist/
+trunk build --release --cargo-profile wasm-release
+```
 
 ## Roadmap and open questions
 
