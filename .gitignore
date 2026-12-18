@@ -2,3 +2,4 @@
 /assets/.ignore/
 /docs
 .env
+/dist
