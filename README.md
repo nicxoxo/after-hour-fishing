@@ -4,7 +4,7 @@ An interactive 3D web portfolio written in Rust.
 
 Instead of a traditional page, the portfolio is presented as a small 3D scene: a beach with a lone fisherman and a sun in the background. The fisherman fishes up objects, and each object corresponds to a section of the portfolio.
 
-> **Status:** early development. The beach, sea, sky, sun and the fisherman (idle animation) render from a fixed camera, natively and in the browser. No interaction yet.
+> **Status:** early development. The beach, sea, sky, sun and the fisherman render from a fixed camera, natively and in the browser. A welcome screen leads into the fishing view: `A` / `D` choose one of the four glowing spots, `Enter` fishes up a placeholder object with its section panel, `Esc` / `Enter` goes back. Section texts are placeholders in English, Spanish and Catalan, and `fallback.html` is the plain HTML version.
 
 ## Scene concept
 
@@ -55,6 +55,7 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 ├── rust-toolchain.toml      # stable + wasm32-unknown-unknown
 ├── Trunk.toml               # web build config
 ├── index.html               # web page shell: <canvas id="game"> for Bevy, plus the hourglass preloader
+├── fallback.html            # plain HTML version of the portfolio (copied into the web build)
 ├── preloader.js             # draws the preloader in a Web Worker, so it keeps moving while the game starts
 ├── initializer.mjs          # trunk initializer: reports the wasm download to the preloader
 ├── src/
@@ -63,6 +64,10 @@ The objects are not modeled yet; they will be `.glb` files made in Blender.
 │   ├── beach.rs             # low-poly sand terrain and water
 │   ├── palette.rs           # scene colors
 │   ├── fisherman.rs         # fisherman model and animations
+│   ├── content.rs           # section text in English, Spanish and Catalan
+│   ├── sections.rs          # the four sections and their placeholder objects
+│   ├── game.rs              # fishing view, selection, catch, section panel
+│   ├── welcome.rs           # welcome overlay, language switcher, direct links
 │   ├── loading.rs           # reports loading progress to the preloader
 │   └── screenshot.rs        # native-only screenshot helper for development
 ├── assets/

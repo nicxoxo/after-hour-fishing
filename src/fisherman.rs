@@ -31,7 +31,6 @@ pub struct Fisherman;
 pub struct FishermanAnimations {
     graph: Handle<AnimationGraph>,
     pub idle: AnimationNodeIndex,
-    #[expect(dead_code, reason = "played by the catch interaction in Phase 3")]
     pub catch: AnimationNodeIndex,
 }
 

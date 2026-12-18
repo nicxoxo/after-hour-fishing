@@ -1,8 +1,12 @@
 mod beach;
+mod content;
 mod fisherman;
+mod game;
 mod loading;
 mod palette;
 mod scene;
+mod sections;
+mod welcome;
 
 #[cfg(not(target_arch = "wasm32"))]
 mod screenshot;
@@ -37,6 +41,8 @@ fn main() {
         scene::ScenePlugin,
         beach::BeachPlugin,
         fisherman::FishermanPlugin,
+        game::GamePlugin,
+        welcome::WelcomePlugin,
     ));
 
     #[cfg(not(target_arch = "wasm32"))]

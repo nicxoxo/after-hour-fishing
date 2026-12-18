@@ -17,6 +17,11 @@ bevy = { version = "0.20.0", default-features = false, features = [
     # UI for the welcome screen and section text panels.
     "ui_api",
     "ui_bevy_render",
+    # The UI text needs a font: this embeds Bevy's default one until the
+    # owner's display font is loaded (see docs/TASKS.md, Phase 5).
+    "default_font",
+    # Lets the welcome/panel buttons react to the mouse.
+    "ui_picking",
 ] }
 
 # Lets the game report loading progress to the preloader in index.html.

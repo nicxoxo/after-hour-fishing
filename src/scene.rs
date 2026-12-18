@@ -32,6 +32,12 @@ const AMBIENT_BRIGHTNESS: f32 = 130.0;
 
 pub struct ScenePlugin;
 
+/// Transform of the fixed camera. Shared with `game.rs`, which places the
+/// caught object relative to it.
+pub fn camera_transform() -> Transform {
+    Transform::from_translation(CAMERA_POSITION).looking_at(CAMERA_TARGET, Vec3::Y)
+}
+
 impl Plugin for ScenePlugin {
     fn build(&self, app: &mut App) {
         app.insert_resource(ClearColor(palette::SKY))
@@ -57,7 +63,6 @@ fn setup(
         DebandDither::Disabled,
         Transform::from_translation(CAMERA_POSITION).looking_at(CAMERA_TARGET, Vec3::Y),
     ));
-
     // Key light from above and behind the camera, so the models are readable
     // from the fixed viewpoint.
     commands.spawn((
