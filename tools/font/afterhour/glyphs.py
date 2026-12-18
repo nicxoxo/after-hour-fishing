@@ -7,6 +7,7 @@ strokes. Coordinates are the design, not measurements: tune them by eye.
 import math
 
 from .design import (
+    DIAGONAL,
     Glyph,
     Width,
     bowl,
@@ -48,7 +49,7 @@ def _p() -> Glyph:
         [
             stem(52, -240, 644),
             foot(52, -240),
-            bowl(128, 318, 72, 324),
+            bowl(124, 318, 72, 324),
         ],
     )
 
@@ -68,10 +69,9 @@ def _a() -> Glyph:
         [
             stem(stem_x, 0, 646),
             foot(stem_x, 0),
-            bowl(104, 170, 72, 170, width=Width(thick=58, thin=16)),
-            cubic_stroke(arch, Width(tail=0.45)),
+            bowl(104, 170, 72, 170),
+            cubic_stroke(arch, Width(tail=0.55)),
         ],
-        fills=[oval(40, 358, 13, 17)],
     )
 
 
@@ -107,7 +107,7 @@ def _b() -> Glyph:
             stem(52, 0, 760),
             foot(52, 0),
             top_serif(52, 760, 30),
-            bowl(128, 318, 66, 324),
+            bowl(118, 318, 66, 324),
         ],
     )
 
@@ -120,7 +120,7 @@ def _d() -> Glyph:
             stem(188, 0, 760),
             foot(188, 0),
             top_serif(188, 760, 30, side=-1),
-            bowl(112, 318, 66, 324),
+            bowl(122, 318, 66, 324),
         ],
     )
 
@@ -132,26 +132,25 @@ def _q() -> Glyph:
         [
             stem(198, -240, 644),
             foot(198, -240),
-            bowl(122, 318, 72, 324),
+            top_serif(198, 644, 30, side=-1),
+            bowl(126, 318, 72, 324),
         ],
     )
 
 
 def _g() -> Glyph:
-    tail = chain(
-        (178, 470),
-        [
-            ((196, 250), (204, 40), (196, -110)),
-            ((190, -190), (154, -238), (112, -232)),
-            ((82, -228), (62, -206), (60, -180)),
-        ],
-    )
+    upper = bowl(112, 470, 62, 170)
+    lower = bowl(104, -95, 64, 145)
+    link = chain((170, 350), [((182, 260), (184, 130), (176, 20))])
+    ear = chain((170, 610), [((192, 638), (214, 630), (216, 602))])
     return Glyph(
         "g",
-        240,
+        250,
         [
-            bowl(112, 318, 66, 324),
-            cubic_stroke(tail, Width(tail=0.35)),
+            upper,
+            lower,
+            cubic_stroke(link, Width(head=0.9, tail=0.7)),
+            cubic_stroke(ear, Width(tail=0.3)),
         ],
     )
 
@@ -160,20 +159,25 @@ def _n() -> Glyph:
     arch = chain(
         (52, 520),
         [
-            ((52, 610), (110, 650), (160, 610)),
-            ((180, 590), (188, 560), (188, 520)),
-            ((188, 300), (188, 120), (188, 0)),
+            ((52, 612), (118, 652), (172, 612)),
+            ((186, 594), (188, 560), (188, 520)),
         ],
     )
     return Glyph(
         "n",
         240,
-        [stem(52, 0, 640), foot(52, 0), cubic_stroke(arch, cap_end="flat"), foot(188, 0)],
+        [
+            stem(52, 0, 640),
+            stem(188, 0, 640),
+            foot(52, 0),
+            foot(188, 0),
+            cubic_stroke(arch),
+        ],
     )
 
 
 def _m() -> Glyph:
-    strokes = [stem(48, 0, 640), stem(170, 0, 520), stem(292, 0, 640)]
+    strokes = [stem(48, 0, 640), stem(170, 0, 640), stem(292, 0, 640)]
     strokes += [foot(x, 0) for x in (48, 170, 292)]
     for a, b in zip((48, 170), (170, 292)):
         strokes.append(
@@ -181,22 +185,22 @@ def _m() -> Glyph:
                 chain(
                     (a, 520),
                     [
-                        ((a, 610), ((a + b) / 2, 650), (b, 610)),
-                        ((b, 580), (b, 550), (b, 520)),
+                        ((a, 612), ((a + b) / 2, 652), (b, 612)),
+                        ((b, 594), (b, 560), (b, 520)),
                     ],
-                )
+                ),
+                Width(),
             )
         )
-    return Glyph("m", 305, strokes)
+    return Glyph("m", 340, strokes)
 
 
 def _h() -> Glyph:
     arch = chain(
         (52, 520),
         [
-            ((52, 620), (110, 650), (160, 620)),
-            ((180, 600), (188, 560), (188, 520)),
-            ((188, 300), (188, 120), (188, 0)),
+            ((52, 612), (118, 652), (172, 612)),
+            ((186, 594), (188, 560), (188, 520)),
         ],
     )
     return Glyph(
@@ -204,23 +208,24 @@ def _h() -> Glyph:
         240,
         [
             stem(52, 0, 760),
+            stem(188, 0, 640),
             foot(52, 0),
             top_serif(52, 760, 30),
-            cubic_stroke(arch, cap_end="flat"),
             foot(188, 0),
+            cubic_stroke(arch),
         ],
     )
 
 
 def _u() -> Glyph:
-    segs = [Cubic((52, 640), (52, 500), (52, 300), (52, 180))]
-    segs += ellipse_arc(120, 180, 68, 180, math.pi, 2 * math.pi)
-    segs += [Cubic((188, 180), (188, 360), (188, 520), (188, 640))]
+    bottom = ellipse_arc(120, 180, 68, 180, math.pi, 2 * math.pi)
     return Glyph(
         "u",
         240,
         [
-            cubic_stroke(segs, Width(head=0.85), cap_end="flat"),
+            stem(52, 180, 640),
+            stem(188, 0, 640),
+            cubic_stroke(bottom, cap_start="flat", cap_end="flat"),
             foot(188, 0),
             top_serif(52, 640, 26),
         ],
@@ -247,12 +252,21 @@ def _r() -> Glyph:
     )
 
 
+def _dot(x: float) -> tuple[list, Stroke]:
+    """A small teardrop: a soft bulb with a fine point above it."""
+    bulb = oval(x, 716, 11, 14)
+    spike = stem(x, 716, 744, thick=15, head=0.6, tail=0.08, cap_start="flat")
+    spike.width.taper = 1.0
+    return [bulb], spike
+
+
 def _i() -> Glyph:
+    bulb, spike = _dot(52)
     return Glyph(
         "i",
         130,
-        [stem(52, 0, 640), foot(52, 0), top_serif(52, 640, 22)],
-        fills=[oval(52, 720, 12, 18)],
+        [stem(52, 0, 640), foot(52, 0), top_serif(52, 640, 22), spike],
+        fills=bulb,
     )
 
 
@@ -264,11 +278,12 @@ def _j() -> Glyph:
             ((70, -215), (40, -240), (12, -206)),
         ],
     )
+    bulb, spike = _dot(70)
     return Glyph(
         "j",
         150,
-        [cubic_stroke(segs, Width(head=0.85, tail=0.35))],
-        fills=[oval(70, 720, 12, 18)],
+        [cubic_stroke(segs, Width(head=0.85, tail=0.35)), spike],
+        fills=bulb,
     )
 
 
@@ -278,8 +293,9 @@ def _l() -> Glyph:
 
 def _t() -> Glyph:
     stem_path = chain(
-        (62, 690),
+        (92, 698),
         [
+            ((72, 708), (60, 702), (62, 684)),
             ((62, 480), (62, 280), (62, 150)),
             ((62, 50), (92, 6), (124, 0)),
             ((146, -4), (162, 10), (164, 36)),
@@ -290,7 +306,7 @@ def _t() -> Glyph:
         "t",
         165,
         [
-            cubic_stroke(stem_path, Width(tail=0.45)),
+            cubic_stroke(stem_path, Width(head=0.55, tail=0.45)),
             cubic_stroke([cross], Width(thick=26, thin=12, expo=1.0)),
         ],
     )
@@ -318,8 +334,8 @@ def _f() -> Glyph:
 
 
 def _k() -> Glyph:
-    arm = chain((52, 420), [((92, 486), (132, 556), (168, 632))])
-    leg = chain((60, 400), [((100, 336), (140, 210), (186, 0))])
+    arm = chain((55, 430), [((96, 492), (134, 558), (168, 632))])
+    leg = chain((55, 430), [((102, 356), (146, 220), (186, 0))])
     return Glyph(
         "k",
         220,
@@ -327,8 +343,8 @@ def _k() -> Glyph:
             stem(52, 0, 760),
             foot(52, 0),
             top_serif(52, 760, 30),
-            cubic_stroke(arm, Width(tail=0.5)),
-            cubic_stroke(leg, Width(tail=0.7)),
+            cubic_stroke(arm, Width(head=0.9, tail=0.5)),
+            cubic_stroke(leg, DIAGONAL),
         ],
     )
 
@@ -339,10 +355,7 @@ def _v() -> Glyph:
     return Glyph(
         "v",
         225,
-        [
-            cubic_stroke(left, Width(head=0.7, tail=0.35)),
-            cubic_stroke(right, Width(head=0.7, tail=0.35)),
-        ],
+        [cubic_stroke(left, DIAGONAL), cubic_stroke(right, DIAGONAL)],
     )
 
 
@@ -353,11 +366,7 @@ def _w() -> Glyph:
         chain((142, 556), [((160, 430), (180, 200), (198, 4))]),
         chain((206, 4), [((226, 180), (244, 430), (262, 640))]),
     ]
-    return Glyph(
-        "w",
-        300,
-        [cubic_stroke(p, Width(head=0.6, tail=0.4)) for p in paths],
-    )
+    return Glyph("w", 300, [cubic_stroke(p, DIAGONAL) for p in paths])
 
 
 def _x() -> Glyph:
@@ -367,8 +376,8 @@ def _x() -> Glyph:
         "x",
         225,
         [
-            cubic_stroke(thick, Width(head=0.7, tail=0.7)),
-            cubic_stroke(hair, Width(thick=26, thin=12, expo=1.0)),
+            cubic_stroke(thick, DIAGONAL),
+            cubic_stroke(hair, Width(thick=24, thin=12, expo=1.0, head=0.7, tail=0.7)),
         ],
     )
 
@@ -387,10 +396,7 @@ def _y() -> Glyph:
     return Glyph(
         "y",
         230,
-        [
-            cubic_stroke(left, Width(head=0.7)),
-            cubic_stroke(right, Width(head=0.7, tail=0.3)),
-        ],
+        [cubic_stroke(left, DIAGONAL), cubic_stroke(right, DIAGONAL)],
     )
 
 
@@ -402,15 +408,47 @@ def _z() -> Glyph:
         "z",
         215,
         [
-            cubic_stroke([top], Width(head=0.7, tail=0.7)),
-            cubic_stroke(diag, Width(head=0.8, tail=0.8)),
-            cubic_stroke([bottom], Width(head=0.7, tail=0.7)),
+            cubic_stroke([top], Width(thick=26, thin=12, expo=1.0, head=0.8, tail=0.8)),
+            cubic_stroke(diag, DIAGONAL),
+            cubic_stroke([bottom], Width(thick=26, thin=12, expo=1.0, head=0.8, tail=0.8)),
         ],
     )
 
 
 def _space() -> Glyph:
     return Glyph("space", 170)
+
+
+# Optical side classes for spacing: (left, right) per glyph.
+SIDE_CLASS = {
+    "a": ("round", "round"),
+    "b": ("straight", "round"),
+    "c": ("round", "round"),
+    "d": ("round", "straight"),
+    "e": ("round", "round"),
+    "f": ("straight", "straight"),
+    "g": ("round", "round"),
+    "h": ("straight", "straight"),
+    "i": ("straight", "straight"),
+    "j": ("straight", "straight"),
+    "k": ("straight", "diagonal"),
+    "l": ("straight", "straight"),
+    "m": ("straight", "straight"),
+    "n": ("straight", "straight"),
+    "o": ("round", "round"),
+    "p": ("straight", "round"),
+    "q": ("round", "straight"),
+    "r": ("straight", "round"),
+    "s": ("round", "round"),
+    "t": ("straight", "straight"),
+    "u": ("straight", "straight"),
+    "v": ("diagonal", "diagonal"),
+    "w": ("diagonal", "diagonal"),
+    "x": ("diagonal", "diagonal"),
+    "y": ("diagonal", "diagonal"),
+    "z": ("straight", "straight"),
+}
+SIDE_TARGET = {"straight": 16, "round": 12, "diagonal": 8}
 
 
 def _spaced(g: Glyph, left: float = 14.0) -> Glyph:

@@ -15,8 +15,8 @@
   --afterhour-cream: #F6F1E7;
   --afterhour-pink: #F26D85;
   /* Pink echo offset: down and to the left, tunable. */
-  --afterhour-echo-x: -0.03em;
-  --afterhour-echo-y: 0.03em;
+  --afterhour-echo-x: -0.02em;
+  --afterhour-echo-y: 0.02em;
 }
 
 .afterhour-display {
@@ -24,7 +24,7 @@
   font-weight: 400;
   font-style: normal;
   line-height: 1;
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
 }
 
 /* Cream glyphs with the pink print layer offset behind them. */

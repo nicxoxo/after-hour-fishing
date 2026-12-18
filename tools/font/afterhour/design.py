@@ -68,6 +68,14 @@ class Width:
         return w
 
 
+# One width family for the whole alphabet: stems are even, curves get the
+# vertical-stress contrast, diagonals sit between the two with a soft taper.
+STEM = Width(thick=THICK, thin=THICK, expo=0.0)
+CURVE = Width()
+DIAGONAL = Width(thick=64, thin=12, expo=1.4, head=0.75, tail=0.6)
+HAIRLINE = Width(thick=THIN, thin=THIN, expo=0.0)
+
+
 # --- glyphs ------------------------------------------------------------------
 
 
@@ -148,9 +156,9 @@ def stem(
     )
 
 
-def foot(x: float, y: float = 0.0, half: float = 26.0, lift: float = 14.0, thick: float = 20.0) -> Stroke:
-    """Small flared foot where a stem meets the baseline."""
-    seg = Cubic((x - half, y + lift), (x - half * 0.55, y - 2), (x + half * 0.55, y - 2), (x + half, y + lift))
+def foot(x: float, y: float = 0.0, half: float = 34.0, lift: float = 14.0, thick: float = 22.0) -> Stroke:
+    """Flared foot where a stem meets the baseline; crosses the line slightly."""
+    seg = Cubic((x - half, y + lift), (x - half * 0.55, y - 6), (x + half * 0.55, y - 6), (x + half, y + lift))
     return Stroke([seg], Width(thick=thick, thin=thick * 0.55, expo=1.0))
 
 

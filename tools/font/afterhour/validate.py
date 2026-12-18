@@ -120,7 +120,8 @@ def validate_source(glyphs) -> list[str]:
         holes = [c for c in contours if c.area() < 0]
         polys = [_poly(c) for c in outers]
         for h in holes:
-            pt = h.segments[0].p0
+            hp = _poly(h)
+            pt = (sum(p[0] for p in hp) / len(hp), sum(p[1] for p in hp) / len(hp))
             if sum(_inside(pt, p) for p in polys) % 2 != 1:
                 problems.append(f"{name}: a counter is not inside an outer contour")
     return problems

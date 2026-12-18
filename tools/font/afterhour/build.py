@@ -77,7 +77,24 @@ def _notdef() -> list[Contour]:
     return [outer, inner]
 
 
-def _write_ufo(outlines, advances, order, cmap) -> Path:
+def _kerning(outlines, advances) -> dict[tuple[str, str], int]:
+    """Pair kerning from shape classes, so tight spacing stays even."""
+    from .glyphs import SIDE_CLASS, SIDE_TARGET
+
+    bounds = {n: _bounds(c) for n, c in outlines.items() if c}
+    names = [n for n in outlines if n in SIDE_CLASS]
+    pairs: dict[tuple[str, str], int] = {}
+    for a in names:
+        for b in names:
+            gap = advances[a] - bounds[a][2] + bounds[b][0]
+            target = SIDE_TARGET[SIDE_CLASS[a][1]] + SIDE_TARGET[SIDE_CLASS[b][0]]
+            value = max(-60, min(60, round(target - gap)))
+            if abs(value) >= 4:
+                pairs[(a, b)] = value
+    return pairs
+
+
+def _write_ufo(outlines, advances, order, cmap, features: str = "") -> Path:
     """Export the outlines as a UFO source for inspection and interchange."""
     from types import SimpleNamespace
 
@@ -119,6 +136,8 @@ def _write_ufo(outlines, advances, order, cmap) -> Path:
         glyph_set.writeGlyph(name, info, draw)
     glyph_set.writeContents()
     writer.writeLayerContents()
+    if features:
+        writer.writeFeatures(features)
     writer.writeLib({"public.glyphOrder": order})
     writer.close()
     return path
@@ -141,7 +160,7 @@ def build() -> Path:
     fb.setupCharacterMap(cmap)
     fb.setupCFF(
         PS_NAME,
-        {"FullName": f"{FAMILY} Regular", "Version": VERSION},
+        {"FullName": f"{FAMILY} Regular", "version": VERSION},
         charstrings,
         {},
     )
@@ -185,6 +204,21 @@ def build() -> Path:
     fb.font["OS/2"].ulCodePageRange1 = 1  # Latin 1
     fb.font["OS/2"].yStrikeoutSize = 50
 
+    kerning = _kerning(outlines, advances)
+    features = ""
+    if kerning:
+        from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+
+        lines = "\n".join(
+            f"    pos {a} {b} {v};" for (a, b), v in sorted(kerning.items())
+        )
+        features = (
+            "languagesystem DFLT dflt;\n"
+            "languagesystem latn dflt;\n"
+            f"feature kern {{\n{lines}\n}} kern;\n"
+        )
+        addOpenTypeFeaturesFromString(fb.font, features)
+
     OUT.mkdir(parents=True, exist_ok=True)
     otf = OUT / f"{PS_NAME}.otf"
     fb.save(otf)
@@ -201,7 +235,7 @@ def build() -> Path:
             print(f"  ! {problem}")
         raise SystemExit(f"validation failed: {len(problems)} problem(s)")
 
-    ufo = _write_ufo(outlines, advances, order, cmap)
+    ufo = _write_ufo(outlines, advances, order, cmap, features)
     print(f"{len(order)} glyphs, {len(cmap)} characters -> {otf.relative_to(ROOT)} + .woff2")
-    print(f"validation: ok; source -> {ufo.relative_to(ROOT)}")
+    print(f"validation: ok; {len(kerning)} kern pairs; source -> {ufo.relative_to(ROOT)}")
     return otf

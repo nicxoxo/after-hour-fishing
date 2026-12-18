@@ -40,7 +40,7 @@ def render(text: str = "space", size: int = 180) -> Path:
     draw = ImageDraw.Draw(img)
     baseline = int(size * 0.95)
 
-    echo = max(2, round(size * 0.03))
+    echo = max(2, round(size * 0.02))
     draw.text((pad - echo, baseline + echo), text, font=font, fill=PINK, anchor="ls")
     draw.text((pad, baseline), text, font=font, fill=CREAM, anchor="ls")
 
@@ -78,7 +78,7 @@ def render_alphabet(size: int = 150) -> Path:
 
     img = Image.new("RGB", (width, panel_h * 2), DUSK)
     draw = ImageDraw.Draw(img)
-    echo = max(2, round(size * 0.03))
+    echo = max(2, round(size * 0.02))
     for i, text in enumerate(lines):
         baseline = int(size * 0.3) + row * i + int(size * 0.95)
         draw.text((echo * 2 - echo, baseline + echo), text, font=font, fill=PINK, anchor="ls")
