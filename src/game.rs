@@ -40,7 +40,7 @@ const RISE_SECONDS: f32 = 1.0;
 /// Same, when the system asks for reduced motion.
 const RISE_SECONDS_REDUCED: f32 = 0.25;
 
-const PANEL_HINT: &str = "Esc or Enter: back to the water";
+const PANEL_HINT: &str = "Esc or Enter: back    Up / Down: scroll";
 const FISHING_HINT: &str = "A / D: choose   Enter: fish";
 
 pub struct GamePlugin;
@@ -63,6 +63,7 @@ impl Plugin for GamePlugin {
                     begin_catch,
                     animate_catch,
                     close_section,
+                    scroll_panel,
                     cycle_language,
                     update_hud,
                     update_spots,
@@ -170,6 +171,14 @@ struct SpotMaterials {
     glow: Handle<StandardMaterial>,
     ring: Handle<StandardMaterial>,
     ring_selected: Handle<StandardMaterial>,
+}
+
+/// The scrolling body text of the panel. `max` is an estimate of how far it
+/// can scroll (the text's real height isn't known before layout).
+#[derive(Component)]
+struct PanelBody {
+    offset: f32,
+    max: f32,
 }
 
 fn setup_fishing(
@@ -419,6 +428,7 @@ fn spawn_panel(commands: &mut Commands, section: Section, language: Language) {
                 padding: UiRect::all(Val::Px(24.0)),
                 flex_direction: FlexDirection::Column,
                 row_gap: Val::Px(14.0),
+                overflow: Overflow::clip(),
                 ..default()
             },
             BackgroundColor(palette::PANEL_BACKGROUND),
@@ -435,16 +445,38 @@ fn spawn_panel(commands: &mut Commands, section: Section, language: Language) {
             TextColor(palette::TEXT),
         ))
         .id();
+    let max_scroll = ((text.body.chars().count() as f32 / 45.0) * 24.0 - 420.0).max(0.0);
     let body = commands
         .spawn((
+            PanelBody {
+                offset: 0.0,
+                max: max_scroll,
+            },
             Text::new(text.body),
             TextFont {
                 font_size: FontSize::Px(18.0),
                 ..default()
             },
             TextColor(palette::TEXT),
+            Node {
+                position_type: PositionType::Relative,
+                top: Val::Px(0.0),
+                ..default()
+            },
         ))
         .id();
+    let viewport = commands
+        .spawn(Node {
+            width: Val::Percent(100.0),
+            flex_grow: 1.0,
+            // Lets the flex item shrink below its content height, so the text
+            // is clipped and can scroll instead of spilling out of the panel.
+            min_height: Val::Px(0.0),
+            overflow: Overflow::clip_y(),
+            ..default()
+        })
+        .id();
+    commands.entity(viewport).add_children(&[body]);
     let hint = commands
         .spawn((
             Text::new(PANEL_HINT),
@@ -456,7 +488,14 @@ fn spawn_panel(commands: &mut Commands, section: Section, language: Language) {
         ))
         .id();
 
-    let mut children = vec![title, body];
+    let language_row = commands
+        .spawn(Node {
+            flex_direction: FlexDirection::Row,
+            column_gap: Val::Px(8.0),
+            ..default()
+        })
+        .id();
+    let mut children = vec![title, viewport, language_row];
     for button_language in content::LANGUAGES {
         let button = spawn_button(commands, button_language.label());
         commands.entity(button).observe(
@@ -464,7 +503,7 @@ fn spawn_panel(commands: &mut Commands, section: Section, language: Language) {
                 *language = button_language;
             },
         );
-        children.push(button);
+        commands.entity(language_row).add_children(&[button]);
     }
     children.push(hint);
     commands.entity(panel).add_children(&children);
@@ -529,6 +568,20 @@ fn close_section(
                 .play(&mut player, animations.idle, Duration::from_secs_f32(0.3))
                 .repeat();
         }
+    }
+}
+
+fn scroll_panel(keys: Res<ButtonInput<KeyCode>>, mut bodies: Query<(&mut PanelBody, &mut Node)>) {
+    let step = if keys.just_pressed(KeyCode::ArrowDown) || keys.just_pressed(KeyCode::PageDown) {
+        40.0
+    } else if keys.just_pressed(KeyCode::ArrowUp) || keys.just_pressed(KeyCode::PageUp) {
+        -40.0
+    } else {
+        return;
+    };
+    for (mut body, mut node) in &mut bodies {
+        body.offset = (body.offset + step).clamp(0.0, body.max);
+        node.top = Val::Px(-body.offset);
     }
 }
 

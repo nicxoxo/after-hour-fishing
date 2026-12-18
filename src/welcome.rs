@@ -71,9 +71,10 @@ fn spawn_welcome(commands: &mut Commands, language: Language) {
         ))
         .id();
 
+    let welcome = content::welcome_text(language);
     let title = commands
         .spawn((
-            Text::new("Portfolio"),
+            Text::new(welcome.title),
             TextFont {
                 font_size: FontSize::Px(56.0),
                 ..default()
@@ -83,7 +84,7 @@ fn spawn_welcome(commands: &mut Commands, language: Language) {
         .id();
     let intro = commands
         .spawn((
-            Text::new("TODO(owner content): welcome text."),
+            Text::new(welcome.intro),
             TextFont {
                 font_size: FontSize::Px(18.0),
                 ..default()

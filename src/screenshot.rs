@@ -11,6 +11,7 @@ use bevy::{
 
 const DELAY_SECS: f32 = 4.0;
 const ENV_VAR: &str = "PORTFOLIO_SCREENSHOT";
+const SECTION_ENV_VAR: &str = "PORTFOLIO_SCREENSHOT_SECTION";
 
 pub struct ScreenshotPlugin;
 
@@ -28,9 +29,23 @@ impl Plugin for ScreenshotPlugin {
 }
 
 /// With a screenshot requested, start in the fishing view: the welcome overlay
-/// would dim the scene being checked.
-fn skip_welcome(mut state: ResMut<crate::game::GameState>) {
+/// would dim the scene being checked. `PORTFOLIO_SCREENSHOT_SECTION` (1-4) also
+/// fishes up that section, to check the panel.
+fn skip_welcome(
+    mut state: ResMut<crate::game::GameState>,
+    mut pending: ResMut<crate::game::PendingCatch>,
+    mut selection: ResMut<crate::game::Selection>,
+) {
     *state = crate::game::GameState::Fishing;
+    if let Ok(value) = std::env::var(SECTION_ENV_VAR)
+        && let Ok(number) = value.parse::<usize>()
+    {
+        let index = number
+            .saturating_sub(1)
+            .min(crate::sections::SECTIONS.len() - 1);
+        selection.0 = index;
+        pending.0 = Some(crate::sections::SECTIONS[index]);
+    }
 }
 
 #[derive(Resource)]

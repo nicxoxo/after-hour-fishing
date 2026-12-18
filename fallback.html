@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Portfolio</title>
-    <meta name="description" content="Portfolio: about, CV, projects and contact." />
+    <title>After Hour Fishing - Portfolio</title>
+    <meta name="description" content="Portfolio of Nicolás Merayo Martos: about, CV, projects and contact." />
     <style>
       body {
         margin: 0 auto;
@@ -21,6 +21,7 @@
       article {
         border-top: 1px solid currentColor;
         padding-top: 0.5rem;
+        margin-top: 1rem;
       }
       footer {
         border-top: 1px solid currentColor;
@@ -32,8 +33,7 @@
   </head>
   <body>
     <header>
-      <h1>Portfolio</h1>
-      <!-- TODO(owner content): the same texts as the 3D scene. -->
+      <h1>After Hour Fishing</h1>
       <nav aria-label="Languages">
         <a href="#en" hreflang="en">English</a>
         <a href="#es" hreflang="es">Español</a>
@@ -45,61 +45,146 @@
     <main>
       <section id="en" lang="en">
         <h2>English</h2>
+        <p><strong>After Hour Fishing</strong> Nicolás Merayo Martos. I study data, build games and ship products. Fish up a section, or pick one directly.</p>
         <article id="en-about">
           <h3>Who am I?</h3>
-          <p>TODO(owner content): introduction, from <code>assets/content/en/about.md</code>.</p>
+          <p>I study Computational Mathematics and Data Analytics at Universitat Autònoma de Barcelona, second year completed, expected to finish in June 2028. In September 2027 I go to the University of Groningen on Erasmus Plus, back in January 2028.</p>
+        <p>Outside class I build things. I co-built the ordering platform for Nori Shop, a real takeaway business in Sant Cugat, and I am developing Overclocked, a menu-based incremental RPG on Roblox. This portfolio is one of those things: a small product, built in Rust with Bevy, running in your browser.</p>
+        <p>I am interested in product management, data and games, ideally all three at once. I speak Spanish and Catalan natively and English with full professional competence.</p>
         </article>
         <article id="en-cv">
           <h3>Curriculum Vitae</h3>
-          <p>TODO(owner content): CV, from <code>assets/content/en/cv.md</code>.</p>
+          <p>Product and game projects</p>
+        <p>Overclocked, personal game project, Roblox, 2026 to present. I wrote the game design document and defined the Phase 1 scope, planned the analytics funnel from first fight to first boss, and specified monetisation compliance before implementation.</p>
+        <p>Nori Shop ordering platform, co-developer, Mira-sol, Sant Cugat, 2026 to present. Ordering software for a real takeaway business, from staging to production readiness, across feature scope, security, legal pages, licensing and rider delivery.</p>
+        <p>Data projects</p>
+        <p>Drive failure alerts, cost-sensitive modelling. A cost model for failure alerts, alert threshold and budget derived from the cost ratio, risk ranking validated with Kaplan-Meier survival curves.</p>
+        <p>Statistical modelling of the Barcelona housing market. Non-parametric bootstrap goodness-of-fit test in R on 10,106 homes. Prices follow a mixture of neighbourhood-specific log-normal distributions.</p>
+        <p>Bimodal computer vision pipeline, shape and colour. k-NN classifier with cosine distance reaching 92.01% exact accuracy, pixel segmentation in RGB and HSV to cut manual catalogue audit time.</p>
+        <p>Experience</p>
+        <p>Waiter, dining room and bar, El Celler d'en Medir, June 2024 to April 2026. Part-time while studying, coordinating the dining room team, till and stock counts.</p>
+        <p>Education</p>
+        <p>Universitat Autònoma de Barcelona. Degree in Computational Mathematics and Data Analytics, expected June 2028. Erasmus Plus, University of Groningen, September 2027 to January 2028.</p>
+        <p>Skills</p>
+        <p>Product: competitor benchmarking, funnel and retention analysis, monetisation design, live-ops planning, scope definition.<br />
+          Machine learning and statistics: k-NN, k-Means, PCA, bootstrap, permutation inference, linear programming, numerical methods, statistical inference, mathematical modelling.<br />
+          Programming: Python, R, SQL. Tools: scikit-learn, NumPy, Pandas, OpenCV, ggplot2, Tidyverse, Git, GitHub.</p>
+        <p>Full CV as PDF: download. Availability: summers, or second semester as a curricular internship.</p>
         </article>
         <article id="en-projects">
           <h3>Projects</h3>
-          <p>TODO(owner content): projects, from <code>assets/content/en/projects.md</code>.</p>
+          <p>Overclocked. A menu-based incremental and gear RPG on Roblox. Build a machine through the history of computing, fight with Heat and Overclock. I designed the systems, the analytics funnel and the monetisation rules, and coordinate parallel development teams.</p>
+        <p>Nori Shop. Ordering platform for a Japanese takeaway in Mira-sol, Sant Cugat, co-built with my brother. Web ordering, store panel, payments, rider delivery, legal and licensing, built for a real business with real customers.</p>
+        <p>Aprenentatge-Backblaze. When should you replace a hard drive before it fails? A cost model for failure alerts, balancing review cost against unannounced failure, validated with Kaplan-Meier survival curves. The model ranks risk well and overestimates absolute risk, which is exactly why calibration matters.<br />
+          Report: niu1752648.github.io/aprenentatge-backblaze</p>
+        <p>Bootstrap-Idealista. Do Barcelona home prices follow one distribution? A non-parametric bootstrap test on 10,106 homes says no, it is a mixture of neighbourhood log-normals.<br />
+          github.com/nicxoxo/Bootstrap-Idealista</p>
+        <p>Knn-Kmeans-Classifier. Garment recognition by shape and colour, k-NN and k-Means, 92.01% exact accuracy on shape.<br />
+          github.com/nicxoxo/Knn-Kmeans-Classifier</p>
+        <p>After Hour Fishing. This site. Rust, Bevy, WebGL2, a fisherman, a sun with sunglasses, and a display font built for the occasion.</p>
         </article>
         <article id="en-contact">
           <h3>Contact</h3>
-          <p>TODO(owner content): contact links, from <code>assets/content/en/contact.md</code>.</p>
+          <p>The fastest way to reach me is email: nicolas.merayo@autonoma.cat<br />
+          LinkedIn: linkedin.com/in/nicxo<br />
+          GitHub: github.com/nicxoxo and github.com/NIU1752648<br />
+          Based in Sabadell, Barcelona. Open to internships in product, data and games, summers or second semester as a curricular internship.</p>
         </article>
       </section>
-
       <section id="es" lang="es">
         <h2>Español</h2>
+        <p><strong>After Hour Fishing</strong> Nicolás Merayo Martos. Estudio datos, construyo juegos y lanzo productos. Pesca una sección, o elige una directamente.</p>
         <article id="es-about">
           <h3>¿Quién soy?</h3>
-          <p>TODO(owner content): presentación, desde <code>assets/content/es/about.md</code>.</p>
+          <p>Estudio Matemáticas Computacionales y Analítica de Datos en la Universitat Autònoma de Barcelona, segundo curso completado, con finalización prevista en junio de 2028. En septiembre de 2027 voy a la Universidad de Groninga con Erasmus Plus, de vuelta en enero de 2028.</p>
+        <p>Fuera de clase construyo cosas. Co-creé la plataforma de pedidos de Nori Shop, un negocio real de comida para llevar en Sant Cugat, y estoy desarrollando Overclocked, un RPG incremental basado en menús en Roblox. Este portfolio es una de esas cosas: un producto pequeño, hecho en Rust con Bevy, funcionando en tu navegador.</p>
+        <p>Me interesan la gestión de producto, los datos y los videojuegos, idealmente las tres cosas a la vez. Hablo español y catalán nativos e inglés con competencia profesional completa.</p>
         </article>
         <article id="es-cv">
           <h3>Currículum</h3>
-          <p>TODO(owner content): currículum, desde <code>assets/content/es/cv.md</code>.</p>
+          <p>Proyectos de producto y juego</p>
+        <p>Overclocked, proyecto personal de juego, Roblox, 2026 a actualidad. Escribí el documento de diseño y definí el alcance de la Fase 1, planifiqué el embudo de analítica desde el primer combate hasta el primer jefe, y especifiqué el cumplimiento de monetización antes de la implementación.</p>
+        <p>Plataforma de pedidos de Nori Shop, co-desarrollador, Mira-sol, Sant Cugat, 2026 a actualidad. Software de pedidos para un negocio real, desde staging hasta la preparación para producción, en alcance de funcionalidades, seguridad, páginas legales, licencias y reparto con riders.</p>
+        <p>Proyectos de datos</p>
+        <p>Alertas de fallo de discos, modelización sensible al coste. Modelo de coste para alertas de fallo, umbral y presupuesto derivados de la ratio de costes, ordenación por riesgo validada con curvas de supervivencia de Kaplan-Meier.</p>
+        <p>Modelización estadística del mercado inmobiliario de Barcelona. Test de bondad de ajuste bootstrap no paramétrico en R sobre 10.106 viviendas. Los precios siguen una mezcla de distribuciones log-normales por barrio.</p>
+        <p>Pipeline bimodal de visión por computador, forma y color. Clasificador k-NN con distancia coseno, 92,01% de precisión exacta, segmentación de píxeles en RGB y HSV para reducir la auditoría manual del catálogo.</p>
+        <p>Experiencia</p>
+        <p>Camarero, sala y barra, El Celler d'en Medir, junio de 2024 a abril de 2026. A tiempo parcial mientras estudiaba, coordinando el equipo de sala, caja y recuentos de stock.</p>
+        <p>Educación</p>
+        <p>Universitat Autònoma de Barcelona. Grado en Matemáticas Computacionales y Analítica de Datos, previsto junio de 2028. Erasmus Plus, Universidad de Groninga, septiembre de 2027 a enero de 2028.</p>
+        <p>Habilidades</p>
+        <p>Producto: análisis de la competencia, análisis de embudos y retención, diseño de monetización, planificación de live-ops, definición de alcance.<br />
+          Machine learning y estadística: k-NN, k-Means, PCA, bootstrap, inferencia por permutaciones, programación lineal, métodos numéricos, inferencia estadística, modelización matemática.<br />
+          Programación: Python, R, SQL. Herramientas: scikit-learn, NumPy, Pandas, OpenCV, ggplot2, Tidyverse, Git, GitHub.</p>
+        <p>CV completo en PDF: descargar. Disponibilidad: veranos, o segundo semestre como prácticas curriculares.</p>
         </article>
         <article id="es-projects">
           <h3>Proyectos</h3>
-          <p>TODO(owner content): proyectos, desde <code>assets/content/es/projects.md</code>.</p>
+          <p>Overclocked. RPG incremental y de equipo basado en menús en Roblox. Construye una máquina a través de la historia de la computación, lucha con Heat y Overclock. Diseñé los sistemas, el embudo de analítica y las reglas de monetización, y coordino equipos de desarrollo en paralelo.</p>
+        <p>Nori Shop. Plataforma de pedidos para un takeaway japonés en Mira-sol, Sant Cugat, co-creada con mi hermano. Pedidos web, panel de tienda, pagos, reparto con riders, legal y licencias, para un negocio real con clientes reales.</p>
+        <p>Aprenentatge-Backblaze. ¿Cuándo hay que sustituir un disco duro antes de que falle? Modelo de coste para alertas de fallo, equilibrando coste de revisión y fallo no anunciado, validado con curvas de Kaplan-Meier. El modelo ordena bien el riesgo y sobreestima el riesgo absoluto, por eso importa la calibración.<br />
+          Informe: niu1752648.github.io/aprenentatge-backblaze</p>
+        <p>Bootstrap-Idealista. ¿Siguen los precios de la vivienda en Barcelona una sola distribución? Un test bootstrap no paramétrico sobre 10.106 viviendas dice que no, es una mezcla de log-normales por barrio.<br />
+          github.com/nicxoxo/Bootstrap-Idealista</p>
+        <p>Knn-Kmeans-Classifier. Reconocimiento de prendas por forma y color, k-NN y k-Means, 92,01% de precisión exacta en forma.<br />
+          github.com/nicxoxo/Knn-Kmeans-Classifier</p>
+        <p>After Hour Fishing. Esta web. Rust, Bevy, WebGL2, un pescador, un sol con gafas de sol, y una tipografía display hecha para la ocasión.</p>
         </article>
         <article id="es-contact">
           <h3>Contacto</h3>
-          <p>TODO(owner content): contacto, desde <code>assets/content/es/contact.md</code>.</p>
+          <p>La forma más rápida de contactarme es el correo: nicolas.merayo@autonoma.cat<br />
+          LinkedIn: linkedin.com/in/nicxo<br />
+          GitHub: github.com/nicxoxo y github.com/NIU1752648<br />
+          En Sabadell, Barcelona. Abierto a prácticas en producto, datos y videojuegos, veranos o segundo semestre como prácticas curriculares.</p>
         </article>
       </section>
-
       <section id="ca" lang="ca">
         <h2>Català</h2>
+        <p><strong>After Hour Fishing</strong> Nicolás Merayo Martos. Estudio dades, construeixo jocs i llenço productes. Pesca una secció, o tria'n una directament.</p>
         <article id="ca-about">
-          <h3>Qui soc?</h3>
-          <p>TODO(owner content): presentació, des de <code>assets/content/ca/about.md</code>.</p>
+          <h3>Qui sóc?</h3>
+          <p>Estudio Matemàtiques Computacionals i Analítica de Dades a la Universitat Autònoma de Barcelona, segon curs completat, amb finalització prevista el juny de 2028. El setembre de 2027 vaig a la Universitat de Groningen amb Erasmus Plus, de tornada el gener de 2028.</p>
+        <p>Fora de classe construeixo coses. Vaig co-crear la plataforma de comandes de Nori Shop, un negoci real de menjar per emportar a Sant Cugat, i estic desenvolupant Overclocked, un RPG incremental basat en menús a Roblox. Aquest portfolio és una d'aquestes coses: un producte petit, fet en Rust amb Bevy, funcionant al teu navegador.</p>
+        <p>M'interessen la gestió de producte, les dades i els videojocs, idealment les tres coses alhora. Parlo castellà i català natius i anglès amb competència professional completa.</p>
         </article>
         <article id="ca-cv">
           <h3>Currículum</h3>
-          <p>TODO(owner content): currículum, des de <code>assets/content/ca/cv.md</code>.</p>
+          <p>Projectes de producte i joc</p>
+        <p>Overclocked, projecte personal de joc, Roblox, 2026 a actualitat. Vaig escriure el document de disseny i vaig definir l'abast de la Fase 1, vaig planificar l'embut d'analítica des del primer combat fins al primer cap, i vaig especificar el compliment de monetització abans de la implementació.</p>
+        <p>Plataforma de comandes de Nori Shop, co-desenvolupador, Mira-sol, Sant Cugat, 2026 a actualitat. Programari de comandes per a un negoci real, des d'staging fins a la preparació per a producció, en abast de funcionalitats, seguretat, pàgines legals, llicències i repartiment amb riders.</p>
+        <p>Projectes de dades</p>
+        <p>Alertes de fallada de discos, modelització sensible al cost. Model de cost per a alertes de fallada, llindar i pressupost derivats de la ràtio de costos, ordenació per risc validada amb corbes de supervivència de Kaplan-Meier.</p>
+        <p>Modelització estadística del mercat immobiliari de Barcelona. Test de bondat d'ajust bootstrap no paramètric en R sobre 10.106 habitatges. Els preus segueixen una barreja de distribucions log-normals per barri.</p>
+        <p>Pipeline bimodal de visió per computador, forma i color. Classificador k-NN amb distància cosinus, 92,01% de precisió exacta, segmentació de píxels en RGB i HSV per reduir l'auditoria manual del catàleg.</p>
+        <p>Experiència</p>
+        <p>Cambrer, sala i barra, El Celler d'en Medir, juny de 2024 a abril de 2026. A temps parcial mentre estudiava, coordinant l'equip de sala, caixa i recomptes d'estoc.</p>
+        <p>Educació</p>
+        <p>Universitat Autònoma de Barcelona. Grau en Matemàtiques Computacionals i Analítica de Dades, previst juny de 2028. Erasmus Plus, Universitat de Groningen, setembre de 2027 a gener de 2028.</p>
+        <p>Habilitats</p>
+        <p>Producte: anàlisi de la competència, anàlisi d'embuts i retenció, disseny de monetització, planificació de live-ops, definició d'abast.<br />
+          Machine learning i estadística: k-NN, k-Means, PCA, bootstrap, inferència per permutacions, programació lineal, mètodes numèrics, inferència estadística, modelització matemàtica.<br />
+          Programació: Python, R, SQL. Eines: scikit-learn, NumPy, Pandas, OpenCV, ggplot2, Tidyverse, Git, GitHub.</p>
+        <p>CV complet en PDF: descarregar. Disponibilitat: estius, o segon semestre com a pràctiques curriculars.</p>
         </article>
         <article id="ca-projects">
           <h3>Projectes</h3>
-          <p>TODO(owner content): projectes, des de <code>assets/content/ca/projects.md</code>.</p>
+          <p>Overclocked. RPG incremental i d'equip basat en menús a Roblox. Construeix una màquina a través de la història de la computació, lluita amb Heat i Overclock. Vaig dissenyar els sistemes, l'embut d'analítica i les regles de monetització, i coordino equips de desenvolupament en paral·lel.</p>
+        <p>Nori Shop. Plataforma de comandes per a un takeaway japonès a Mira-sol, Sant Cugat, co-creada amb el meu germà. Comandes web, panell de botiga, pagaments, repartiment amb riders, legal i llicències, per a un negoci real amb clients reals.</p>
+        <p>Aprenentatge-Backblaze. Quan cal substituir un disc dur abans que falli? Model de cost per a alertes de fallada, equilibrant cost de revisió i fallada no anunciada, validat amb corbes de Kaplan-Meier. El model ordena bé el risc i sobreestima el risc absolut, per això importa el calibratge.<br />
+          Informe: niu1752648.github.io/aprenentatge-backblaze</p>
+        <p>Bootstrap-Idealista. Segueixen els preus de l'habitatge a Barcelona una sola distribució? Un test bootstrap no paramètric sobre 10.106 habitatges diu que no, és una barreja de log-normals per barri.<br />
+          github.com/nicxoxo/Bootstrap-Idealista</p>
+        <p>Knn-Kmeans-Classifier. Reconeixement de peces de roba per forma i color, k-NN i k-Means, 92,01% de precisió exacta en forma.<br />
+          github.com/nicxoxo/Knn-Kmeans-Classifier</p>
+        <p>After Hour Fishing. Aquesta web. Rust, Bevy, WebGL2, un pescador, un sol amb ulleres de sol, i una tipografia display feta per a l'ocasió.</p>
         </article>
         <article id="ca-contact">
           <h3>Contacte</h3>
-          <p>TODO(owner content): contacte, des de <code>assets/content/ca/contact.md</code>.</p>
+          <p>La manera més ràpida de contactar-me és el correu: nicolas.merayo@autonoma.cat<br />
+          LinkedIn: linkedin.com/in/nicxo<br />
+          GitHub: github.com/nicxoxo i github.com/NIU1752648<br />
+          A Sabadell, Barcelona. Obert a pràctiques en producte, dades i videojocs, estius o segon semestre com a pràctiques curriculars.</p>
         </article>
       </section>
     </main>
