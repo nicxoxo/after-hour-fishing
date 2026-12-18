@@ -36,7 +36,7 @@ fn setup(
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    let mesh = meshes.add(Sphere::new(1.0));
+    let mesh = meshes.add(Sphere::new(1.0).mesh().ico(2).unwrap());
     let mut material = |color: Color| {
         materials.add(StandardMaterial {
             base_color: color.with_alpha(0.25),

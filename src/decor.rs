@@ -45,8 +45,8 @@ fn setup(
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    // Rocks: squashed spheres in the shadow violet.
-    let rock_mesh = meshes.add(Sphere::new(1.0));
+    // Rocks: squashed low-poly spheres in the shadow violet.
+    let rock_mesh = meshes.add(low_poly_sphere());
     let rock_material = materials.add(StandardMaterial {
         base_color: palette::SAND_SHADOW,
         perceptual_roughness: 0.9,
@@ -190,6 +190,12 @@ fn headland_mesh() -> Mesh {
     .with_inserted_attribute(Mesh::ATTRIBUTE_POSITION, positions)
     .with_inserted_attribute(Mesh::ATTRIBUTE_NORMAL, normals)
     .with_inserted_indices(Indices::U32(indices))
+}
+
+/// A cheap sphere for the small decorative shapes: an icosphere, not the
+/// high-resolution default UV sphere (tens of thousands of triangles).
+fn low_poly_sphere() -> Mesh {
+    Sphere::new(1.0).mesh().ico(2).unwrap()
 }
 
 /// A random point on the sand above the waterline, deterministic per index.

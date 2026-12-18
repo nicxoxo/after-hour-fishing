@@ -22,7 +22,7 @@ const SPOT_POSITIONS: [Vec3; 4] = [
     Vec3::new(0.3, -0.23, 5.0),
     Vec3::new(-1.0, -0.23, 4.2),
 ];
-const SPOT_RADIUS: f32 = 0.45;
+const SPOT_RADIUS: f32 = 0.55;
 /// Height of the selection arrow above the water.
 const ARROW_HEIGHT: f32 = 1.1;
 const ARROW_BOB_HEIGHT: f32 = 0.12;
@@ -185,7 +185,7 @@ fn setup_fishing(
             ..default()
         }),
         ring: materials.add(StandardMaterial {
-            base_color: palette::CREAM.with_alpha(0.5),
+            base_color: palette::CREAM.with_alpha(0.7),
             alpha_mode: AlphaMode::Blend,
             unlit: true,
             ..default()

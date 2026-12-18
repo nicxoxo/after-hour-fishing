@@ -29,8 +29,8 @@ const SUN_BOB_PERIOD: f32 = 6.0;
 
 /// Light levels balanced so a lit, upward-facing surface shows its palette
 /// color as given (tonemapping is off). Shadowed areas get only the ambient part.
-const SUN_ILLUMINANCE: f32 = 3_200.0;
-const AMBIENT_BRIGHTNESS: f32 = 550.0;
+const SUN_ILLUMINANCE: f32 = 4_200.0;
+const AMBIENT_BRIGHTNESS: f32 = 700.0;
 
 /// The sea edge melts into the sky between these distances.
 const FOG_START: f32 = 35.0;

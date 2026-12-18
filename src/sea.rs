@@ -155,7 +155,7 @@ fn setup(
     // drops below the water surface.
     let seaward = beach::seaward();
     let tangent = Vec2::new(seaward.y, -seaward.x);
-    let foam_mesh = meshes.add(Sphere::new(1.0));
+    let foam_mesh = meshes.add(Sphere::new(1.0).mesh().ico(2).unwrap());
     let foam_material = materials.add(StandardMaterial {
         base_color: palette::FOAM.with_alpha(0.5),
         alpha_mode: AlphaMode::Blend,
