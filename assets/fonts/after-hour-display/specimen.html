@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Hour Display: specimen</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="after-hour-display.css">
+<style>
+  :root {
+    --dusk: #190C2A;
+    --sky: #2413B1;
+    --sand: #C29194;
+    --ink: #000000;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: Georgia, serif; }
+  .panel { padding: 48px 56px; }
+  .dusk {
+    background: radial-gradient(120% 80% at 70% 0%, var(--sky) 0%, #1E1140 42%, var(--dusk) 72%, #12071E 100%);
+    color: var(--afterhour-cream);
+  }
+  .white { background: #fff; color: var(--ink); }
+  .hero { font-size: clamp(110px, 18vw, 230px); margin: 0; }
+  .word { font-size: clamp(48px, 6.5vw, 92px); margin: 0.12em 0; }
+  .alphabet { font-size: clamp(40px, 5vw, 72px); letter-spacing: 0.01em; margin: 0.35em 0; }
+  .ramp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6em; }
+  .ramp span { line-height: 1; }
+  .meta { font-family: ui-monospace, Consolas, monospace; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.65; }
+  .label { font-family: ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; margin: 1.6em 0 0.4em; }
+  .rule { height: 1px; background: currentColor; opacity: 0.18; margin: 2.2em 0; }
+  .white .display { color: var(--ink); }
+  .white .alphabet, .white .word, .white .hero { color: var(--ink); }
+  pre { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; line-height: 1.55; background: #F4F1EC; color: #2A2333; padding: 20px 24px; overflow-x: auto; border-left: 3px solid var(--afterhour-pink); }
+  .min { font-size: 14px; opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<header class="panel white">
+  <div class="meta">after hour display &middot; regular &middot; version 0.1 &middot; phase 1: lowercase a&ndash;z</div>
+  <h1 class="afterhour-display hero" style="font-size:clamp(56px,7vw,96px); margin-top:0.25em;">after hour display</h1>
+  <div class="meta">1000 units per em &middot; x-height 640 &middot; ascender 760 &middot; descender &minus;240</div>
+</header>
+
+<section class="panel dusk">
+  <div class="label">pink echo, cream on dusk</div>
+  <p class="afterhour-display afterhour-display--echo hero">space</p>
+  <p class="afterhour-display afterhour-display--echo word">after hour fishing</p>
+  <p class="afterhour-display afterhour-display--echo word">nicolas merayo</p>
+  <p class="afterhour-display afterhour-display--echo word">who am i</p>
+  <p class="afterhour-display afterhour-display--echo word">curriculum vitae</p>
+  <p class="afterhour-display afterhour-display--echo word">projects</p>
+  <p class="afterhour-display afterhour-display--echo word">contact</p>
+
+  <div class="rule"></div>
+  <div class="label">flat single colour, no effect</div>
+  <p class="afterhour-display afterhour-display--flat word">space &middot; after hour fishing &middot; nicolas merayo</p>
+  <p class="afterhour-display afterhour-display--flat word">who am i &middot; curriculum vitae &middot; projects &middot; contact</p>
+
+  <div class="rule"></div>
+  <div class="label">lowercase alphabet</div>
+  <p class="afterhour-display alphabet">abcdefghijklmnopqrstuvwxyz</p>
+  <p class="afterhour-display alphabet">space after hour fishing nicolas merayo</p>
+</section>
+
+<section class="panel white">
+  <div class="label">flat black on white</div>
+  <p class="afterhour-display hero">space</p>
+  <p class="afterhour-display word">after hour fishing</p>
+  <p class="afterhour-display word">nicolas merayo</p>
+  <p class="afterhour-display word">who am i &middot; curriculum vitae &middot; projects &middot; contact</p>
+  <p class="afterhour-display alphabet">abcdefghijklmnopqrstuvwxyz</p>
+
+  <div class="rule"></div>
+  <div class="label">size ramp: 160, 120, 96, 72, 48 px</div>
+  <div class="ramp afterhour-display">
+    <span style="font-size:160px">space</span>
+    <span style="font-size:120px">space</span>
+    <span style="font-size:96px">space</span>
+    <span style="font-size:72px">space</span>
+    <span style="font-size:48px">space</span>
+  </div>
+  <p class="min">Display face: recommended minimum 48 px, or 32 px for short headings.</p>
+</section>
+
+<section class="panel white">
+  <div class="label">web integration</div>
+  <pre>&lt;link rel="stylesheet" href="after-hour-display.css"&gt;
+
+&lt;h2 class="afterhour-display afterhour-display--echo"&gt;after hour fishing&lt;/h2&gt;
+&lt;p class="afterhour-display afterhour-display--flat"&gt;flat single colour&lt;/p&gt;
+
+/* tune the echo */
+:root {
+  --afterhour-echo-x: -0.03em;
+  --afterhour-echo-y: 0.03em;
+  --afterhour-pink: #F26D85;
+  --afterhour-cream: #F6F1E7;
+}</pre>
+</section>
+
+</body>
+</html>

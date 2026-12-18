@@ -1,0 +1,55 @@
+/* After Hour Display: web integration.
+   Font files live next to this stylesheet. The pink offset edge is a rendering
+   effect, not part of the glyphs: the font itself is a single flat colour. */
+
+@font-face {
+  font-family: "After Hour Display";
+  src: url("AfterHourDisplay-Regular.woff2") format("woff2"),
+       url("AfterHourDisplay-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --afterhour-cream: #F6F1E7;
+  --afterhour-pink: #F26D85;
+  /* Pink echo offset: down and to the left, tunable. */
+  --afterhour-echo-x: -0.03em;
+  --afterhour-echo-y: 0.03em;
+}
+
+.afterhour-display {
+  font-family: "After Hour Display", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+/* Cream glyphs with the pink print layer offset behind them. */
+.afterhour-display--echo {
+  color: var(--afterhour-cream);
+  text-shadow: var(--afterhour-echo-x) var(--afterhour-echo-y) 0 var(--afterhour-pink);
+}
+
+/* Flat single colour: no effect, still on style. */
+.afterhour-display--flat {
+  color: var(--afterhour-cream);
+}
+
+/* Crisper alternative: a duplicated text layer (element needs data-text). */
+.afterhour-display--echo-layer {
+  position: relative;
+  color: var(--afterhour-cream);
+}
+
+.afterhour-display--echo-layer::before {
+  content: attr(data-text);
+  position: absolute;
+  left: var(--afterhour-echo-x);
+  top: var(--afterhour-echo-y);
+  z-index: -1;
+  color: var(--afterhour-pink);
+  pointer-events: none;
+}
