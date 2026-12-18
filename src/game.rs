@@ -14,13 +14,15 @@ use crate::{
 
 /// Where the four glow spots sit on the water, left to right on screen, one
 /// per section in [`SECTIONS`] order. Heights are just above the water surface.
+/// (The camera looks slightly towards −X, so larger X is further left on
+/// screen; hence the descending X.)
 const SPOT_POSITIONS: [Vec3; 4] = [
-    Vec3::new(-1.0, -0.23, 4.2),
-    Vec3::new(0.3, -0.23, 5.0),
-    Vec3::new(1.6, -0.23, 4.6),
     Vec3::new(2.9, -0.23, 3.8),
+    Vec3::new(1.6, -0.23, 4.6),
+    Vec3::new(0.3, -0.23, 5.0),
+    Vec3::new(-1.0, -0.23, 4.2),
 ];
-const SPOT_RADIUS: f32 = 0.45;
+const SPOT_RADIUS: f32 = 0.55;
 /// Height of the selection arrow above the water.
 const ARROW_HEIGHT: f32 = 1.1;
 const ARROW_BOB_HEIGHT: f32 = 0.12;
@@ -63,7 +65,7 @@ impl Plugin for GamePlugin {
                     close_section,
                     cycle_language,
                     update_hud,
-                    pulse_spots,
+                    update_spots,
                     sync_panel,
                 ),
             );
@@ -144,12 +146,10 @@ impl Clone for CatchState {
     }
 }
 
-/// The system's "reduce motion" setting, read once at startup.
+/// The system's "reduce motion" setting, read once at startup. Shared by the
+/// scene's animations.
 #[derive(Resource, Default)]
-struct ReducedMotion(bool);
-
-#[derive(Component)]
-struct GlowSpot(Section);
+pub struct ReducedMotion(pub bool);
 
 #[derive(Component)]
 struct SelectionArrow;
@@ -160,29 +160,64 @@ struct SelectionHint;
 #[derive(Component)]
 struct PanelRoot;
 
+/// One of the four rings on the water, one per section.
+#[derive(Component)]
+struct GlowRing(Section);
+
+/// Materials shared by the rings and the soft discs under them.
+#[derive(Resource)]
+struct SpotMaterials {
+    glow: Handle<StandardMaterial>,
+    ring: Handle<StandardMaterial>,
+    ring_selected: Handle<StandardMaterial>,
+}
+
 fn setup_fishing(
     mut commands: Commands,
     mut meshes: ResMut<Assets<Mesh>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
 ) {
-    let glow = materials.add(StandardMaterial {
-        base_color: palette::WATER_GLOW.with_alpha(0.35),
-        alpha_mode: AlphaMode::Blend,
-        unlit: true,
-        ..default()
-    });
+    let spot_materials = SpotMaterials {
+        glow: materials.add(StandardMaterial {
+            base_color: palette::CREAM.with_alpha(0.12),
+            alpha_mode: AlphaMode::Blend,
+            unlit: true,
+            ..default()
+        }),
+        ring: materials.add(StandardMaterial {
+            base_color: palette::CREAM.with_alpha(0.7),
+            alpha_mode: AlphaMode::Blend,
+            unlit: true,
+            ..default()
+        }),
+        ring_selected: materials.add(StandardMaterial {
+            base_color: palette::GOLD,
+            unlit: true,
+            ..default()
+        }),
+    };
+    let disc_mesh = meshes.add(Cylinder::new(SPOT_RADIUS * 0.85, 0.01));
+    let ring_mesh = meshes.add(Torus::new(SPOT_RADIUS * 0.7, SPOT_RADIUS));
     for (index, section) in SECTIONS.into_iter().enumerate() {
+        let position = SPOT_POSITIONS[index];
         commands.spawn((
             Name::new(format!("Glow: {}", section.object_name())),
-            GlowSpot(section),
-            Mesh3d(meshes.add(Cylinder::new(SPOT_RADIUS, 0.02))),
-            MeshMaterial3d(glow.clone()),
-            Transform::from_translation(SPOT_POSITIONS[index]),
+            Mesh3d(disc_mesh.clone()),
+            MeshMaterial3d(spot_materials.glow.clone()),
+            Transform::from_translation(position),
+        ));
+        commands.spawn((
+            Name::new(format!("Ring: {}", section.object_name())),
+            GlowRing(section),
+            Mesh3d(ring_mesh.clone()),
+            MeshMaterial3d(spot_materials.ring.clone()),
+            Transform::from_translation(position + Vec3::Y * 0.02),
         ));
     }
+    commands.insert_resource(spot_materials);
 
     let arrow = materials.add(StandardMaterial {
-        base_color: palette::ARROW,
+        base_color: palette::GOLD,
         cull_mode: None,
         unlit: true,
         ..default()
@@ -417,7 +452,7 @@ fn spawn_panel(commands: &mut Commands, section: Section, language: Language) {
                 font_size: FontSize::Px(14.0),
                 ..default()
             },
-            TextColor(palette::ARROW),
+            TextColor(palette::HINT_TEXT),
         ))
         .id();
 
@@ -520,7 +555,7 @@ fn update_hud(
     let section = SECTIONS[selection.0];
     let title = content::section_text(section, *language).title;
     for (mut text, mut visibility) in &mut hints {
-        *text = Text::new(format!("\u{25c0}  {title}  \u{25b6}      {FISHING_HINT}"));
+        *text = Text::new(format!("<  {title}  >      {FISHING_HINT}"));
         *visibility = if *state == GameState::Fishing {
             Visibility::Visible
         } else {
@@ -529,19 +564,33 @@ fn update_hud(
     }
 }
 
-fn pulse_spots(
+/// The selected ring is gold and slightly larger; all rings pulse gently.
+fn update_spots(
     time: Res<Time>,
     motion: Res<ReducedMotion>,
-    mut spots: Query<(&GlowSpot, &mut Transform)>,
+    selection: Res<Selection>,
+    materials: Res<SpotMaterials>,
+    mut rings: Query<(
+        &GlowRing,
+        &mut MeshMaterial3d<StandardMaterial>,
+        &mut Transform,
+    )>,
 ) {
-    let pulse = if motion.0 {
-        0.0
-    } else {
-        0.08 * (time.elapsed_secs() * 2.0).sin()
-    };
-    for (spot, mut transform) in &mut spots {
-        let phase = spot.0.index() as f32 * 0.7;
-        transform.scale = Vec3::splat(1.0 + pulse * (1.0 + phase.sin() * 0.2));
+    let selected = SECTIONS[selection.0];
+    for (ring, mut material, mut transform) in &mut rings {
+        let is_selected = ring.0 == selected;
+        material.0 = if is_selected {
+            materials.ring_selected.clone()
+        } else {
+            materials.ring.clone()
+        };
+        let pulse = if motion.0 {
+            1.0
+        } else {
+            1.0 + 0.05 * (time.elapsed_secs() * 2.5 + ring.0.index() as f32).sin()
+        };
+        let boost = if is_selected { 1.12 } else { 1.0 };
+        transform.scale = Vec3::splat(pulse * boost);
     }
 }
 

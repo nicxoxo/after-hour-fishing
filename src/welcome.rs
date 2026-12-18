@@ -149,7 +149,7 @@ fn spawn_welcome(commands: &mut Commands, language: Language) {
                 font_size: FontSize::Px(14.0),
                 ..default()
             },
-            TextColor(palette::ARROW),
+            TextColor(palette::HINT_TEXT),
         ))
         .id();
 

@@ -13,7 +13,7 @@ use bevy::{
 use crate::palette;
 
 /// Height of the sea surface. The fisherman's ground is at y = 0.
-const WATER_LEVEL: f32 = -0.25;
+pub const WATER_LEVEL: f32 = -0.25;
 
 /// Area covered by the sand terrain, in metres. It reaches past what the camera
 /// sees of the land; beyond it there is only water.
@@ -36,8 +36,19 @@ const SHORE_OFFSET: f32 = 5.0;
 /// Rise of the ground per metre inland (and fall per metre out to sea).
 const SHORE_SLOPE: f32 = 0.08;
 /// Limits of the base slope: low dunes inland, a seabed out at sea.
-const LAND_MAX: f32 = 0.9;
+const LAND_MAX: f32 = 2.2;
 const SEABED_MIN: f32 = -2.0;
+/// Low dunes behind the fisherman: height, scale and how far inland they start.
+const DUNE_HEIGHT: f32 = 0.9;
+const DUNE_SCALE: f32 = 0.055;
+const DUNE_START: f32 = 2.0;
+const DUNE_BLEND: f32 = 8.0;
+/// Sand color bands: the wet mauve reaches this far above the waterline, and
+/// the dry pink is full this far above it.
+const WET_BAND: f32 = 0.12;
+const DRY_BAND: f32 = 0.9;
+/// How strongly shadowed dips darken towards the shadow violet.
+const DIP_SHADE: f32 = 0.35;
 
 /// The point jutting into the water around the fisherman. Its height about
 /// cancels the shore slope at the origin (`SHORE_OFFSET * SHORE_SLOPE`), so the
@@ -54,11 +65,7 @@ const NOISE_SCALE: f32 = 0.18;
 const FLAT_RADIUS: f32 = 1.5;
 const FLAT_BLEND: f32 = 1.5;
 
-/// The water reaches the horizon.
-const WATER_SIZE: f32 = 500.0;
-
 pub struct BeachPlugin;
-
 impl Plugin for BeachPlugin {
     fn build(&self, app: &mut App) {
         app.add_systems(Startup, setup);
@@ -76,22 +83,12 @@ fn setup(
         Name::new("Sand"),
         Mesh3d(meshes.add(terrain_mesh())),
         MeshMaterial3d(materials.add(StandardMaterial {
-            base_color: palette::SAND,
+            // Vertex colors carry the sand's wet/dry bands.
+            base_color: Color::WHITE,
             perceptual_roughness: 1.0,
             reflectance: 0.0,
             ..default()
         })),
-    ));
-    commands.spawn((
-        Name::new("Water"),
-        Mesh3d(meshes.add(Plane3d::default().mesh().size(WATER_SIZE, WATER_SIZE))),
-        MeshMaterial3d(materials.add(StandardMaterial {
-            base_color: palette::WATER,
-            perceptual_roughness: 1.0,
-            reflectance: 0.0,
-            ..default()
-        })),
-        Transform::from_xyz(0.0, WATER_LEVEL, WATER_SIZE / 2.0 - 50.0),
     ));
 }
 
@@ -101,6 +98,7 @@ fn terrain_mesh() -> Mesh {
     let (columns, rows) = (cells.x + 1, cells.y + 1);
 
     let mut positions = Vec::with_capacity((columns * rows) as usize);
+    let mut colors = Vec::with_capacity((columns * rows) as usize);
     for row in 0..rows {
         for column in 0..columns {
             let mut point = TERRAIN_MIN + Vec2::new(column as f32, row as f32) * CELL_SIZE;
@@ -111,7 +109,9 @@ fn terrain_mesh() -> Mesh {
                 point += jitter * 2.0 * JITTER * CELL_SIZE;
                 bump = (hash(column, row, 3) - 0.5) * 2.0 * HEIGHT_JITTER;
             }
-            positions.push([point.x, height(point, bump), point.y]);
+            let y = height(point, bump);
+            positions.push([point.x, y, point.y]);
+            colors.push(sand_color(point, y));
         }
     }
 
@@ -134,10 +134,36 @@ fn terrain_mesh() -> Mesh {
         RenderAssetUsages::default(),
     )
     .with_inserted_attribute(Mesh::ATTRIBUTE_POSITION, positions)
+    .with_inserted_attribute(Mesh::ATTRIBUTE_COLOR, colors)
     .with_inserted_indices(Indices::U32(indices));
     mesh.duplicate_vertices();
     mesh.compute_flat_normals();
     mesh
+}
+
+/// Sand color at a point: wet mauve at the waterline, dry dusty pink above,
+/// darker violet in the shade of dips.
+fn sand_color(point: Vec2, height: f32) -> [f32; 4] {
+    let above = height - WATER_LEVEL;
+    let dry = smoothstep(WET_BAND, DRY_BAND, above);
+    let mut color = palette::mix(palette::SAND_WET, palette::SAND_DRY, dry);
+    let shade = DIP_SHADE * (1.0 - dry) * (0.4 + 0.6 * value_noise(point * 0.6));
+    let shadow = palette::linear(palette::SAND_SHADOW);
+    for (channel, shadow) in color.iter_mut().zip(shadow) {
+        *channel += (shadow - *channel) * shade;
+    }
+    color
+}
+
+/// Direction out to sea on the XZ plane.
+pub fn seaward() -> Vec2 {
+    Vec2::new(SHORE_ANGLE.sin(), SHORE_ANGLE.cos())
+}
+
+/// Ground height at a point on the XZ plane, as the terrain mesh sees it
+/// (without the per-vertex jitter). Used to color the sea by depth.
+pub fn ground_height(point: Vec2) -> f32 {
+    height(point, 0.0)
 }
 
 /// Ground height at a point on the XZ plane, plus a per-vertex `bump`.
@@ -149,11 +175,14 @@ fn height(point: Vec2, bump: f32) -> f32 {
 
     let point_bump = POINT_HEIGHT * (-(point.length() / POINT_RADIUS).powi(2)).exp();
     let unevenness = NOISE_AMPLITUDE * (value_noise(point * NOISE_SCALE) - 0.5) * 2.0;
+    // Low dunes inland, fading in behind the fisherman.
+    let inland = smoothstep(DUNE_START, DUNE_START + DUNE_BLEND, -offshore);
+    let dunes = DUNE_HEIGHT * (value_noise(point * DUNE_SCALE) - 0.5) * 2.0 * inland;
 
     // Flat ground where the fisherman stands.
     let flat = smoothstep(FLAT_RADIUS, FLAT_RADIUS + FLAT_BLEND, point.length());
 
-    (slope + point_bump + unevenness + bump) * flat
+    (slope + point_bump + unevenness + bump + dunes) * flat
 }
 
 /// Smooth noise in 0..1, interpolated between hashed values on a unit grid.
