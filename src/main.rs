@@ -1,11 +1,16 @@
+mod atmosphere;
 mod beach;
 mod content;
+mod decor;
 mod fisherman;
 mod game;
 mod loading;
 mod palette;
 mod scene;
+mod sea;
 mod sections;
+mod sky;
+mod util;
 mod welcome;
 
 #[cfg(not(target_arch = "wasm32"))]
@@ -39,7 +44,11 @@ fn main() {
     .add_plugins((
         loading::LoadingPlugin,
         scene::ScenePlugin,
+        sky::SkyPlugin,
+        atmosphere::AtmospherePlugin,
         beach::BeachPlugin,
+        decor::DecorPlugin,
+        sea::SeaPlugin,
         fisherman::FishermanPlugin,
         game::GamePlugin,
         welcome::WelcomePlugin,

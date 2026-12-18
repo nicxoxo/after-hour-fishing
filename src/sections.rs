@@ -77,17 +77,17 @@ pub fn spawn_object(
         Section::About => vec![
             (
                 Cuboid::new(0.5, 0.32, 0.03).into(),
-                material(crate::palette::TEXT),
+                material(crate::palette::CREAM),
                 Transform::default(),
             ),
             (
                 Cuboid::new(0.12, 0.16, 0.01).into(),
-                material(crate::palette::SKY),
+                material(crate::palette::SKY_TOP),
                 Transform::from_xyz(-0.14, 0.02, 0.02),
             ),
             (
                 Cuboid::new(0.22, 0.03, 0.01).into(),
-                material(crate::palette::ARROW),
+                material(crate::palette::GOLD),
                 Transform::from_xyz(0.08, -0.08, 0.02),
             ),
         ],
@@ -95,7 +95,7 @@ pub fn spawn_object(
             .map(|page| {
                 (
                     Cuboid::new(0.4, 0.5, 0.02).into(),
-                    material(crate::palette::SAND),
+                    material(crate::palette::SAND_DRY),
                     Transform::from_xyz(
                         page as f32 * 0.02,
                         page as f32 * 0.01,
@@ -108,34 +108,34 @@ pub fn spawn_object(
         Section::Projects => vec![
             (
                 Cylinder::new(0.12, 0.06).into(),
-                material(crate::palette::WATER),
+                material(crate::palette::SEA_DEEP),
                 Transform::from_xyz(0.0, -0.2, 0.0),
             ),
             (
                 Cylinder::new(0.03, 0.12).into(),
-                material(crate::palette::ARROW),
+                material(crate::palette::GOLD),
                 Transform::from_xyz(0.0, -0.08, 0.0),
             ),
             (
                 Sphere::new(0.14).into(),
-                material(crate::palette::SAND),
+                material(crate::palette::SAND_DRY),
                 Transform::from_xyz(0.0, 0.12, 0.0).with_scale(Vec3::new(1.0, 1.3, 1.0)),
             ),
         ],
         Section::Contact => vec![
             (
                 Cylinder::new(0.07, 0.3).into(),
-                material(crate::palette::WATER_GLOW),
+                material(crate::palette::CREAM),
                 Transform::from_xyz(0.0, -0.05, 0.0),
             ),
             (
                 Cylinder::new(0.03, 0.1).into(),
-                material(crate::palette::WATER_GLOW),
+                material(crate::palette::CREAM),
                 Transform::from_xyz(0.0, 0.14, 0.0),
             ),
             (
                 Cuboid::new(0.04, 0.04, 0.04).into(),
-                material(crate::palette::SAND),
+                material(crate::palette::SAND_DRY),
                 Transform::from_xyz(0.0, 0.21, 0.0),
             ),
         ],

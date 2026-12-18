@@ -21,9 +21,16 @@ impl Plugin for ScreenshotPlugin {
                 path: path.into(),
                 taken_at: None,
             })
+            .add_systems(Startup, skip_welcome)
             .add_systems(Update, take_screenshot);
         }
     }
+}
+
+/// With a screenshot requested, start in the fishing view: the welcome overlay
+/// would dim the scene being checked.
+fn skip_welcome(mut state: ResMut<crate::game::GameState>) {
+    *state = crate::game::GameState::Fishing;
 }
 
 #[derive(Resource)]
